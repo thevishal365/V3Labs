@@ -1,3 +1,4 @@
+import './metadata.mjs'
 import { chromium } from 'playwright'
 import { mkdirSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
@@ -94,6 +95,13 @@ try {
       await page.goto(base + route)
       await page.locator('h1').waitFor()
       assert.equal(await page.title(), 'V3Labs - Synthetic Medical Report Generator', route)
+      const indexable = ['/', '/about', '/sources'].includes(route)
+      assert.equal(
+        await page.locator('meta[name="robots"]').getAttribute('content'),
+        indexable ? 'index,follow' : 'noindex,follow',
+        route,
+      )
+      assert.equal(await page.locator('link[rel="canonical"]').count(), indexable ? 1 : 0, route)
       await page.evaluate(() => document.fonts.ready)
       const overflow = await page.evaluate(() =>
         [...document.querySelectorAll('article,main,header,nav,.panel,table')]

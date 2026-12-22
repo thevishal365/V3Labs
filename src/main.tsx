@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { syncTabs, useWorkspace } from './stores/workspace'
 import { Shell, learningPages } from './components/Shell'
 import { syncLearning } from './stores/learning'
+import { metadata } from './metadata'
 import { Home } from './pages/Home'
 import { Dashboard, HistoryPage, Templates, SettingsPage, Sources, About } from './pages/Workspace'
 import './styles/global.css'
@@ -22,6 +23,25 @@ function App() {
   const theme = useWorkspace((s) => s.theme)
   const storageError = useWorkspace((s) => s.storageError)
   const { pathname, hash, search } = useLocation()
+  useLayoutEffect(() => {
+    const { canonical, tags } = metadata(pathname)
+    const existing = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (canonical) {
+      const link = existing ?? document.createElement('link')
+      link.rel = 'canonical'
+      link.href = canonical
+      if (!existing) document.head.append(link)
+    } else existing?.remove()
+    for (const [key, value] of Object.entries(tags)) {
+      const attr = key.startsWith('og:') ? 'property' : 'name'
+      const tag =
+        document.querySelector<HTMLMetaElement>('meta[' + attr + '="' + key + '"]') ??
+        document.createElement('meta')
+      tag.setAttribute(attr, key)
+      tag.content = value
+      if (!tag.isConnected) document.head.append(tag)
+    }
+  }, [pathname])
   useLayoutEffect(syncTabs, [])
   useLayoutEffect(syncLearning, [])
   useLayoutEffect(() => {

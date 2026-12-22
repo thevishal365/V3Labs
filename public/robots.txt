@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Crawlers must be able to read the noindex directive on workspace views.
+Sitemap: https://v3labs.netlify.app/sitemap.xml

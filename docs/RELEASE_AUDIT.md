@@ -4,6 +4,8 @@
 
 **Local assessment — ready for owner review and educational release preparation.** No unresolved release-blocking software defect was found in the tested scope. Nothing was published. Independent clinical and educational review remains pending. Automated checks verify computational behavior within the implemented rules and cannot establish medical validity.
 
+> **Deployment update.** [V3Labs 1.0.0](https://v3labs.netlify.app/) is live on Netlify from the [public GitHub repository](https://github.com/thevishal365/V3Labs). The findings below describe the pre-publication baseline. See the [current hosting and metadata notes](../README.md#static-hosting).
+
 ## Scope and method
 
 Reviewed the [product specification](PRODUCT_SPEC.md), [architecture](ARCHITECTURE.md), [scientific guide](SCIENTIFIC_SOURCES.md), [learning guide](LEARNING.md), earlier QA records, source, tests, lockfile and static hosting configuration. The expected workload is one student or educator using fictional data in one browser profile. The folder initially had no Git metadata. A local source snapshot preceded changes. Baseline lint, formatting, type-checked build and 155 tests passed.

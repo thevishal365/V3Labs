@@ -32,7 +32,7 @@ The [scientific source guide](SCIENTIFIC_SOURCES.md) lists the profiles, units, 
 - Select a result for its explanation and source. Reset restores the unlocked inputs of the generated or opened case. Invalid drafts show errors and block saving and export. The app makes no diagnosis.
 - Save a valid worksheet to local history. Open, edit, update or delete it by synthetic ID. Keep Phase 1 CBC cases accessible and isolate unreadable records. Settings can clear this site's V3Labs data. Downloaded files remain on the device.
 - Preview and export Classic, Modern, Minimal, Visual, Learning and Exam using the same data and page boundaries. Repeat the profile, column labels, **SYNTHETIC SAMPLE — EDUCATIONAL USE ONLY** and the full invalidity notice on every page. Use fictional identifiers only. Exclude official branding, signatures, seals, registration numbers and verification credentials.
-- Keep calculations, history, fonts and PDF export local. Open educational links only on request. The app must remain compatible with static Netlify hosting at ₹0 operating cost. Publishing is outside this phase.
+- Keep calculations, history, fonts and PDF export local. Open educational links only on request. The app must remain compatible with static Netlify hosting at ₹0 operating cost. Version 1.0.0 is live at [v3labs.netlify.app](https://v3labs.netlify.app/). Only the homepage, Scientific Sources and About are intended for indexing.
 
 ## Advanced workflows
 

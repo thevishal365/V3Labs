@@ -6,8 +6,18 @@
   NODE_VERSION = "22"
 
 [[redirects]]
+  from = "/sources"
+  to = "/sources.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+
+[[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/workspace.html"
   status = 200
 
 [[headers]]

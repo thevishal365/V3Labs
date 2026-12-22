@@ -1,5 +1,7 @@
 # V3Labs
 
+**[Live Demo](https://v3labs.netlify.app/)**
+
 **Generate. Analyze. Learn.**
 
 V3Labs is a browser-only synthetic medical report generator for medical laboratory students and educators. Create a fictional worksheet, change one measurement and see how the calculated results respond. Compare two saved cases, follow a simulated trend or prepare an exam with a separate answer key.
@@ -75,19 +77,19 @@ Unsaved drafts live in memory and are replaced when a case is opened, generated 
 - **Replay.** Expand Seed used to see the version, mode and original locked inputs. Recreate those settings, choose Reuse seed, then generate. The same version, panel, profile, mode, locked input values and seed reproduce generated measurements. Later manual edits, the synthetic ID and time are separate. A different generator version may give different values.
 - **Undo and redo.** Use the toolbar, Ctrl/⌘ Z and Ctrl/⌘ Shift Z. Ctrl Y also redoes. The editor retains 50 changes including regeneration and reset. Opening a saved case, switching reports or reloading clears the edit stack. Saving and downloading are separate actions.
 - **Layouts.** Classic and Modern retain their original styles. Minimal reduces borders. Visual adds position indicators and text flags. Learning includes explanations and source links. Exam leaves room for handwritten answers. Choose Show answers to view and export the separate answer key. Set as default applies the preferred layout to new reports. Saved reports retain their own layout.
-- **[Report Comparison](http://localhost:5173/comparison).** Save two separate cases of the same panel. Pick A and B to see their profiles, values, statuses, absolute differences and signed percentage changes. Swap reports to change the baseline.
-- **[Trend Simulator](http://localhost:5173/trends).** Choose a panel, numeric parameter and pattern, then generate 3–24 observations spaced 1–365 days apart. Select additional measurements or findings to inspect alongside the chosen pattern. Save a series to reopen it in this browser. The charts and underlying data describe a fictional exercise.
+- **[Report Comparison](https://v3labs.netlify.app/comparison).** Save two separate cases of the same panel. Pick A and B to see their profiles, values, statuses, absolute differences and signed percentage changes. Swap reports to change the baseline.
+- **[Trend Simulator](https://v3labs.netlify.app/trends).** Choose a panel, numeric parameter and pattern, then generate 3–24 observations spaced 1–365 days apart. Select additional measurements or findings to inspect alongside the chosen pattern. Save a series to reopen it in this browser. The charts and underlying data describe a fictional exercise.
 
 ## Learn and review
 
 | Page | How to use it |
 | --- | --- |
-| [Case Studies](http://localhost:5173/cases) | Search 16 fictional cases. Filter by category or level, bookmark cases and reveal the two explanations to complete each one. |
-| [Mystery Reports](http://localhost:5173/mystery) | Pick a panel or a random challenge. Classify findings and check the explanations. Reuse the same choice, difficulty and seed to replay. |
-| [Practice Mode](http://localhost:5173/practice) | Choose from 80 questions by panel, difficulty and length. Get immediate or end-of-quiz feedback, set an optional timer and retry missed items. |
-| [Find the Error](http://localhost:5173/find-error) | Identify the parameter and error type on a marked teaching copy. The 20 exercises leave saved and generated reports untouched. |
-| [Flashcards](http://localhost:5173/flashcards) | Review 51 parameter cards. Use the arrows and Space outside controls, shuffle, bookmark and rate recall to schedule a review. |
-| [Learning Progress](http://localhost:5173/progress) | Inspect actual attempts, accuracy, missed questions, case and quiz completion, due cards and recent activity. |
+| [Case Studies](https://v3labs.netlify.app/cases) | Search 16 fictional cases. Filter by category or level, bookmark cases and reveal the two explanations to complete each one. |
+| [Mystery Reports](https://v3labs.netlify.app/mystery) | Pick a panel or a random challenge. Classify findings and check the explanations. Reuse the same choice, difficulty and seed to replay. |
+| [Practice Mode](https://v3labs.netlify.app/practice) | Choose from 80 questions by panel, difficulty and length. Get immediate or end-of-quiz feedback, set an optional timer and retry missed items. |
+| [Find the Error](https://v3labs.netlify.app/find-error) | Identify the parameter and error type on a marked teaching copy. The 20 exercises leave saved and generated reports untouched. |
+| [Flashcards](https://v3labs.netlify.app/flashcards) | Review 51 parameter cards. Use the arrows and Space outside controls, shuffle, bookmark and rate recall to schedule a review. |
+| [Learning Progress](https://v3labs.netlify.app/progress) | Inspect actual attempts, accuracy, missed questions, case and quiz completion, due cards and recent activity. |
 
 **Reset learning progress** removes activity, bookmarks and card schedules while preserving reports, series and preferences. **Settings → Clear local data** clears both workspace and learning data. Unsubmitted quiz responses are temporary. See the [learning guide](docs/LEARNING.md) for scoring, storage, authoring and limitations. The [evidence notes](docs/panels/LEARNING.md) document the source checks. Independent clinical review is pending.
 
@@ -124,7 +126,11 @@ The panel suite checks search, edits, history and all 48 panel and layout combin
 
 ## Static hosting
 
-[`netlify.toml`](netlify.toml) selects Node 22, runs `npm run build` and serves `dist/` with SPA routing and response headers. No functions or paid services are required. The social card is [available locally](public/v3labs-share.png). The production address, canonical URL and absolute Open Graph URLs await a confirmed HTTPS origin. No site has been published.
+[`netlify.toml`](netlify.toml) selects Node 22, runs `npm run build` and serves `dist/` with SPA routing and response headers. No functions or paid services are required. [V3Labs v1.0.0](https://v3labs.netlify.app/) is live on Netlify. Pushes to the GitHub main branch trigger production builds.
+
+The [sitemap](https://v3labs.netlify.app/sitemap.xml) lists the homepage, [Scientific Sources](https://v3labs.netlify.app/sources) and [About](https://v3labs.netlify.app/about). Each has a canonical URL and its own sharing title. Workspace and interactive learning views use `noindex,follow` and share the homepage URL. [robots.txt](https://v3labs.netlify.app/robots.txt) allows crawlers to read those directives. All routes use the same [social preview image](https://v3labs.netlify.app/v3labs-share.png).
+
+Run `node tests/metadata.mjs --live` after deployment to check the public HTML, sitemap and robots file.
 
 ## Scope and limitations
 
