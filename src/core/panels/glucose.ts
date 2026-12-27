@@ -48,7 +48,7 @@ export const glucose: Panel = {
           'mg/dL',
           0,
           [70, 99],
-          'This Ohio State example requires at least eight hours without caloric intake.',
+          'Allow at least eight hours without calories. The NIDDK decision points of 100 and 126 mg/dL for nonpregnant adults are separate from this laboratory interval. A flag cannot confirm a diagnosis.',
           fasting,
         ),
         measure(
@@ -58,7 +58,7 @@ export const glucose: Panel = {
           'mg/dL',
           0,
           [65, 139],
-          'The Iowa profile compares a sample taken without a required interval since the last meal.',
+          'Timing since the last meal is unrestricted. The symptom context required for a random diagnostic criterion is absent.',
           random,
         ),
         measure(
@@ -94,7 +94,7 @@ export const hba1c: Panel = {
           '%',
           1,
           [4, 5.6],
-          'HbA1c is the percentage of hemoglobin with glucose attached. It reflects roughly three months of glucose exposure. Changes in red cell lifespan can affect it. No single glucose result determines this value.',
+          'HbA1c is the percentage of hemoglobin with glucose attached. It reflects roughly three months of glucose exposure. Red cell turnover and variants can affect interpretation. The 5.7% and 6.5% decision points for nonpregnant adults are separate from this interval. No single glucose determines HbA1c.',
           a1c,
           { max: 100 },
         ),

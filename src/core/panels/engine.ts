@@ -1,5 +1,7 @@
 import { generate, type Mode } from '../generation'
 import { classify } from '../results'
+import { inputIds } from '../parameters'
+import { differentialIds, allocateDifferential } from './differential'
 import { inputsSchema } from '../validation'
 import { formatRef, type Field, type Values } from './model'
 import { getProfile, registry, type PanelId } from './registry'
@@ -22,11 +24,19 @@ export function checkValues(panel: PanelId, profile: string, values: Values): Er
     } else if (typeof n !== 'number' || !Number.isFinite(n)) errors[f.id] = 'Enter a number.'
     else if (n < (f.min ?? 10 ** -f.precision) || n > (f.max ?? 9999))
       errors[f.id] =
-        'Enter a value from ' + (f.min ?? 10 ** -f.precision) + ' to ' + (f.max ?? 9999) + '.'
+        'Enter a value from ' +
+        (f.min ?? 10 ** -f.precision) +
+        ' to ' +
+        (f.max ?? 9999) +
+        (f.unit ? ' ' + f.unit : '') +
+        '.'
     else if (Number(n.toFixed(f.precision)) !== n) errors[f.id] = 'Check decimal precision.'
   }
   if (Object.keys(errors).length) return errors
-  if (panel === 'cbc' && !inputsSchema.safeParse(values).success)
+  if (
+    panel === 'cbc' &&
+    !inputsSchema.safeParse(Object.fromEntries(inputIds.map((id) => [id, values[id]]))).success
+  )
     return { hct: 'Check RBC, HCT and HGB. An index is outside the worksheet format.' }
   return registry[panel].validate?.(values) ?? {}
 }
@@ -78,22 +88,23 @@ function flagFor(field: Field, value: number | string | null) {
 export function panelRows(panel: PanelId, profile: string, values: Values) {
   const errors = checkValues(panel, profile, values)
   if (Object.keys(errors).length) throw new RangeError(Object.values(errors)[0])
-  const operands = { ...values }
+  const operands: Record<string, number | string | null> = { ...values }
   return getProfile(panel, profile).fields.map((f) => {
     let value: number | string | null = operands[f.id]
     if (f.calc) {
       const args = f.calc.dependencies.map((id) => {
         const v = operands[id]
+        if (v === null) return null
         if (typeof v !== 'number') throw new TypeError('Missing operand ' + id)
         return v
       })
-      const raw = f.calc.run(...args)
+      const raw = args.every((arg) => arg !== null) ? f.calc.run(...args) : null
+      operands[f.id] = raw
       if (raw === null) value = null
       else {
         if (!Number.isFinite(raw) || raw < 0) throw new RangeError('Invalid calculation')
         const scale = 10 ** f.precision
         value = Math.round((raw + Number.EPSILON * Math.max(1, raw)) * scale) / scale
-        operands[f.id] = value
       }
     }
     const result = typeof value === 'number' ? value.toFixed(f.precision) : (value ?? '—')
@@ -172,10 +183,19 @@ export function generatePanel(
 ): Values {
   const config = getProfile(panel, profile)
   const locked = Object.keys(fixed).length > 0
-  if (!validLocks(panel, profile, fixed)) throw new RangeError('Check locked inputs.')
+  if (!validLocks(panel, profile, fixed))
+    throw new RangeError(
+      'Check locked inputs. Unlock fields absent from the selected profile or outside its input limits.',
+    )
   if (!locked && panel === 'cbc' && (profile === 'male' || profile === 'female'))
     return generate(profile, mode, rng)
-  const editable = config.fields.filter((f) => !f.calc)
+  const expanded = panel === 'cbc' && !config.basic
+  const editable = config.fields.filter((f) => !f.calc && !(expanded && differentialIds.has(f.id)))
+  if (expanded) {
+    const sum = Array.from(differentialIds).reduce((n, id) => n + Number(fixed[id] ?? 0), 0)
+    if (sum > 100 || (sum !== 100 && Array.from(differentialIds).every((id) => id in fixed)))
+      throw new RangeError('Locked differential cannot total 100%. Unlock a percentage and retry.')
+  }
   // Rejection sampling enforces both cross-field rules and computed comparisons.
   const attempts = locked ? 1024 : 128
   for (let i = 0; i <= attempts; i++) {
@@ -183,18 +203,24 @@ export function generatePanel(
     const values = Object.fromEntries(
       editable.map((f) => [f.id, fixed[f.id] ?? sample(f, mode, draw)]),
     )
+    if (expanded && !allocateDifferential(values, fixed, mode, draw)) continue
     if (Object.keys(checkValues(panel, profile, values)).length) continue
     if (
       mode === 'random' ||
       panelRows(panel, profile, values).every((r) =>
-        ['In range', 'Expected', 'Meets'].includes(r.flag),
+        ['In range', 'Expected', 'Meets', 'Unrated'].includes(r.flag),
       )
     )
       return values
   }
   throw new RangeError(
     locked
-      ? 'No valid sample found with these locks. Unlock a value or change the mode and retry.'
+      ? 'No valid sample found with these locks (' +
+          config.fields
+            .filter((f) => Object.hasOwn(fixed, f.id))
+            .map((f) => f.abbr)
+            .join(', ') +
+          '). Unlock a value or change the mode and retry.'
       : 'No sample meets this profile.',
   )
 }

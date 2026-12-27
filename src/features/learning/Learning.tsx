@@ -26,7 +26,8 @@ export default function Learning({ path }: { path: string }) {
       )}
       <Page />
       <p className="learning-foot">
-        Fictional exercises for education only. Independent clinical review is pending.
+        Fictional exercises for education only. Independent clinical and educational review is
+        pending.
       </p>
     </div>
   )

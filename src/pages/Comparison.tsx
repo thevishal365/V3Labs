@@ -85,6 +85,7 @@ export default function Comparison() {
           </div>
           {pairs.length ? (
             <>
+              <p className="hint">Showing {pairs.length} shared parameters with matching units.</p>
               <div className="comparison-row compare-head">
                 <span>Parameter</span>
                 <span>Report A</span>

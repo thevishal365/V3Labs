@@ -17,7 +17,7 @@ Use the [selected profile](../SCIENTIFIC_SOURCES.md#panel-guide) and the [worksh
 ## Kidney Function Test
 
 - [Blood urea nitrogen (BUN)](https://www.cancer.gov/publications/dictionaries/cancer-terms/def/blood-urea-nitrogen) reports the nitrogen component of urea. A whole-urea mass concentration cannot be copied into the [Mayo BUN](https://www.mayocliniclabs.com/test-catalog/overview/81793) row even if both labels say mg/dL. [Uric acid](https://www.mayocliniclabs.com/test-catalog/overview/8440) is a separate product of purine metabolism.
-- Muscle mass can influence [serum creatinine](https://www.mayocliniclabs.com/test-catalog/overview/48216) independently of filtration. The [kidney worksheet](CHEMISTRY.md#kidney-function-tests-kft--ages-18-and-older) reports a concentration only. It provides no estimated glomerular filtration rate or disease stage.
+- Muscle mass can influence [serum creatinine](https://www.mayocliniclabs.com/test-catalog/overview/48216) independently of filtration. The basic [kidney worksheet](CHEMISTRY.md#kidney-function-tests-kft--ages-18-and-older) reports a concentration only. It provides no estimated glomerular filtration rate or disease stage.
 
 ## Lipid Profile
 
@@ -27,7 +27,7 @@ Use the [selected profile](../SCIENTIFIC_SOURCES.md#panel-guide) and the [worksh
 ## Thyroid Profile
 
 - [TSH](https://www.mayocliniclabs.com/test-catalog/overview/8939) is a pituitary hormone reported in mIU/L. [Free T4](https://www.mayocliniclabs.com/test-catalog/overview/8725) uses ng/dL and [free T3](https://www.mayocliniclabs.com/test-catalog/overview/621815) uses pg/mL. Free refers to hormone unbound to proteins. Total hormone measurements include the bound fraction.
-- Match the analyte, fraction and unit before comparing a result. Each [thyroid row](../../src/core/panels/chemistry.ts) has an independent input. The exercise models no feedback response and supplies no total hormone values.
+- Match the analyte, fraction and unit before comparing a result. Each [thyroid row](../../src/core/panels/chemistry.ts) has an independent input. The basic exercise models no feedback response and supplies no total hormone values.
 
 ## Blood Glucose
 
@@ -43,3 +43,10 @@ Use the [selected profile](../SCIENTIFIC_SOURCES.md#panel-guide) and the [worksh
 
 - The [UCF teaching profile, page 3](https://med.ucf.edu/media/2024/08/Lab-report-templates.pdf#page=3) separates the dipstick blood result from red cells per high-power field (HPF). [American Family Physician](https://www.aafp.org/afp/2022/0700/office-based-urinalysis) explains that free hemoglobin and myoglobin can also trigger the blood pad. A positive pad with few red cells on microscopy cannot, by itself, identify the reacting substance.
 - The [urine worksheet](URINE.md) treats protein grades as ordered labels. Trace differs from Negative and gives no exact concentration. [Utah WebPath](https://webpath.med.utah.edu/TUTORIAL/URINE/URINE.html) describes how bacteria and squamous cells can enter during collection and how storage affects the specimen. Bacteria seen on microscopy alone cannot establish infection or provide a culture result.
+
+## Phase 5 teaching checks · 27 December 2026
+
+- [CBC-03](CBC.md) uses WBC 8.0 K/µL and a 60, 28, 3, 8, 1 percent differential, totaling 100. The ANC is 8 × 0.60 = 4.80 K/µL. Doubling WBC at a fixed fraction doubles ANC. The 5.00 distractor in Find the Error is a display change only.
+- The [chemistry evidence](CHEMISTRY.md#expanded-serum-profiles--110) supports the positive ALT denominator, 20 × 2.14 = 42.8 mg/dL whole urea, and inclusion of bound hormone in total T3 and T4. The original cases still use their own profiles.
+- [Fasting lipids](LIPIDS.md) explain why TC/HDL remains calculable at TG 400 when LDL/HDL does not. [Urine microscopy](URINE.md) separates low-power cast counting from high-power cell counts.
+- Advanced mysteries include Unrated for valid results without selected comparators and Omitted for unavailable calculations. These labels have separate answer choices. The 78 cards inherit the linked profile definitions. All additions await independent clinical and educational review.

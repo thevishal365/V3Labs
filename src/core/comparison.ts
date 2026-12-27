@@ -25,7 +25,7 @@ export function compareReports(left: Report, right: Report) {
   if (left.panel !== right.panel) return []
   const second = panelRows(right.panel, right.profile, right.values)
   return panelRows(left.panel, left.profile, left.values).flatMap((a) => {
-    const b = second.find((r) => r.id === a.id)
+    const b = second.find((r) => r.id === a.id && r.kind === a.kind && r.unit === a.unit)
     return b ? [{ a, b, change: differenceOf(a, b) }] : []
   })
 }

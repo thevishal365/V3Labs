@@ -9,6 +9,16 @@ const B = 'Beginner',
 export const entries: Record<PanelId, Entry[]> = {
   cbc: [
     [
+      'split',
+      'case',
+      I,
+      [7, 8],
+      'If the total WBC doubles and the differential stays the same, what happens to ANC?',
+      '+It doubles|It stays the same|It halves',
+      'ANC scales with the white cell count when the fraction is unchanged. The percentage alone cannot give a concentration.',
+      'CBC-03',
+    ],
+    [
       'oxygen',
       'identify',
       B,
@@ -84,6 +94,15 @@ export const entries: Record<PanelId, Entry[]> = {
     ],
   ],
   lft: [
+    [
+      'enzyme-ratio',
+      'choice',
+      I,
+      [9],
+      'Which activity must be positive to divide AST by ALT?',
+      '+ALT|GGT|ALP',
+      'ALT is the denominator. GGT and ALP do not enter this calculation.',
+    ],
     [
       'alt',
       'identify',
@@ -161,6 +180,15 @@ export const entries: Record<PanelId, Entry[]> = {
   ],
   kft: [
     [
+      'whole-urea',
+      'choice',
+      I,
+      [4],
+      'Which whole urea mass concentration corresponds to a BUN of 20 mg/dL?',
+      '+42.8 mg/dL|20 mg/dL|9.3 mg/dL',
+      'Multiply the nitrogen mass concentration by approximately 2.14 to express whole urea.',
+    ],
+    [
       'bun',
       'identify',
       B,
@@ -183,9 +211,9 @@ export const entries: Record<PanelId, Entry[]> = {
       'multiple',
       B,
       [0, 1, 2],
-      'Which results are concentrations on this serum worksheet?',
+      'Which of these serum results are mass concentrations?',
       '+Creatinine|+BUN|+Uric acid|Estimated filtration rate',
-      'All three concentrations are reported in mg/dL. This exercise does not calculate filtration rate.',
+      'Creatinine, BUN and uric acid use mg/dL. Estimated filtration is a rate and uses different units.',
     ],
     [
       'unit',
@@ -236,6 +264,15 @@ export const entries: Record<PanelId, Entry[]> = {
     ],
   ],
   lipid: [
+    [
+      'ratio-omission',
+      'choice',
+      A,
+      [0, 1, 3],
+      'Which ratio can still be computed at TG 400 mg/dL with a positive HDL and a measured total?',
+      '+TC/HDL only|LDL/HDL only|Both',
+      'Only the ratio using total cholesterol avoids the withheld Friedewald estimate.',
+    ],
     [
       'inputs',
       'multiple',
@@ -313,6 +350,15 @@ export const entries: Record<PanelId, Entry[]> = {
   ],
 
   thyroid: [
+    [
+      'binding',
+      'multiple',
+      I,
+      [3, 4],
+      'Which measurements include protein-bound hormone?',
+      '+Total T3|+Total T4|Free T4|Free T3',
+      'Both total hormone tests include the bound and unbound fractions.',
+    ],
     [
       'pituitary',
       'identify',
@@ -541,6 +587,15 @@ export const entries: Record<PanelId, Entry[]> = {
     ],
   ],
   urine: [
+    [
+      'cast-field',
+      'choice',
+      B,
+      [4],
+      'Which observation uses a low-power field in this worksheet?',
+      '+Hyaline casts|Red blood cells|White blood cells',
+      'Hyaline casts use /LPF. The worksheet reports blood cells per high-power field.',
+    ],
     [
       'gravity',
       'identify',

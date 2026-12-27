@@ -34,7 +34,7 @@ it('undo and redo restore edited inputs, lock sets, generated case IDs and clear
 })
 it('calculates signed relative change and absolute magnitude, guards zero, pH and incompatible units', () => {
   const make = (n: number) =>
-    panelRows('urine', 'adult', { ...newPanelReport('urine').values, rbc: n }).find(
+    panelRows('urine', 'adult', { ...newPanelReport('urine', 'adult').values, rbc: n }).find(
       (r) => r.id === 'rbc',
     )!
   const a = make(4),

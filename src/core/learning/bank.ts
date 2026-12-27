@@ -16,6 +16,7 @@ export const cards = panelIds.flatMap((panel) =>
   })),
 )
 export function comparisons(row: PanelRow) {
+  if (row.ref.kind === 'none') return ['In range', 'Unrated', 'Omitted']
   if (row.ref.kind === 'expected') return ['Expected', 'Different']
   if (row.ref.kind === 'limit')
     return row.id === 'ldl' ? ['Meets', 'Outside', 'Omitted'] : ['Meets', 'Outside']

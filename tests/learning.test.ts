@@ -17,15 +17,17 @@ import {
 } from '../src/stores/learning'
 
 it('covers all panels, topics and question types with real references', () => {
-  expect(bank.studies).toHaveLength(16)
-  expect(bank.questions).toHaveLength(80)
-  expect(bank.cards).toHaveLength(51)
-  expect(new Set(bank.cards.map((c) => c.id)).size).toBe(51)
+  expect(bank.studies).toHaveLength(17)
+  expect(bank.questions).toHaveLength(87)
+  expect(bank.cards).toHaveLength(78)
+  expect(new Set(bank.cards.map((c) => c.id)).size).toBe(78)
   expect(new Set(bank.questions.map((q) => q.kind))).toEqual(new Set(types))
   expect(() => validateBank(bank.studies, bank.questions)).not.toThrow()
   for (const panel of panelIds) {
-    expect(bank.studies.filter((c) => c.panel === panel)).toHaveLength(2)
-    expect(bank.questions.filter((q) => q.panel === panel)).toHaveLength(10)
+    expect(bank.studies.filter((c) => c.panel === panel)).toHaveLength(panel === 'cbc' ? 3 : 2)
+    expect(bank.questions.filter((q) => q.panel === panel)).toHaveLength(
+      panel === 'cbc' ? 12 : ['glucose', 'hba1c'].includes(panel) ? 10 : 11,
+    )
     for (const level of ['Beginner', 'Intermediate', 'Advanced'])
       expect(bank.questions.some((q) => q.panel === panel && q.level === level)).toBe(true)
   }
@@ -113,8 +115,8 @@ for (const p of panelIds)
     }
   })
 it('isolates each deliberate display error from validated findings', () => {
-  expect(exercises).toHaveLength(20)
-  expect(new Set(exercises.map((c) => c.id)).size).toBe(20)
+  expect(exercises).toHaveLength(21)
+  expect(new Set(exercises.map((c) => c.id)).size).toBe(21)
   expect(new Set(exercises.map((c) => c.kind)).size).toBe(6)
   for (const exercise of exercises) {
     const study = bank.studies.find((c) => c.id === exercise.caseId)!
@@ -165,8 +167,9 @@ it('keeps activity local, computes real accuracy, resets only education and tole
   }
 })
 
-it('checks all sixteen finding answers against worked examples', () => {
+it('checks all seventeen finding answers against worked examples', () => {
   const expected: Record<string, string> = {
+    'CBC-03': '4.80 K/µL',
     'CBC-01': 'In range',
     'CBC-02': '76.4 fL',
     'LFT-01': '1.2 mg/dL',
@@ -246,7 +249,7 @@ it('preserves malformed or newer learning records and rejects invalid calendar t
   }
 })
 
-it('requires both the affected parameter and its discrepancy in all twenty exercises', () => {
+it('requires both the affected parameter and its discrepancy in all twenty-one exercises', () => {
   for (const exercise of exercises) {
     expect(identifiesError(exercise, exercise.field, exercise.kind)).toBe(true)
     expect(identifiesError(exercise, '', exercise.kind)).toBe(false)
@@ -263,7 +266,7 @@ it('adds learning to a pre-seed CBC workspace without changing its records or pr
         panel: 'cbc',
         profile: 'female',
         template: 'Modern',
-        values: bank.studies[0].values,
+        values: bank.studies.find((c) => c.id === 'CBC-01')!.values,
       },
     ],
     theme: 'dark',

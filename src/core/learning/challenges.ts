@@ -7,7 +7,7 @@ import { comparisons, studies } from './bank'
 export function mystery(subject: PanelId | 'All', level: Level, seed: string) {
   const rng = seeded(seed)
   const panel = subject === 'All' ? panelIds[Math.floor(rng() * panelIds.length)] : subject
-  const profiles = registry[panel].profiles
+  const profiles = registry[panel].profiles.filter((p) => !p.basic)
   const profile = profiles[Math.floor(rng() * profiles.length)].id
   const values = generatePanel(panel, profile, 'random', rng)
   const rows = panelRows(panel, profile, values)
@@ -82,6 +82,7 @@ function exercise(caseId: string, field: string, kind: ErrorKind, replacement: s
   }
 }
 export const exercises = [
+  exercise('CBC-03', 'anc', 'Calculation error', '5.00'),
   exercise('CBC-01', 'hct', 'Impossible percentage', '136.0'),
   exercise('CBC-02', 'mcv', 'Calculation error', '92.0'),
   exercise('CBC-01', 'wbc', 'Wrong unit', 'g/dL'),

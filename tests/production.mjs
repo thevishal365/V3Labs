@@ -44,14 +44,14 @@ try {
       assert.doesNotMatch(text, /Interval endpoints are included/)
       assert.match(text, /strict/i)
     }
-    assert.match(text, /independent clinical review (is )?pending/i)
+    assert.match(text, /independent clinical and educational review (is )?pending/i)
     for (const link of await page.locator('a.reading').all()) {
       const href = await link.getAttribute('href')
       assert.equal(new URL(href).protocol, 'https:')
       sources.add(href)
     }
   }
-  assert.equal(sources.size, 35)
+  assert.equal(sources.size, 50)
   console.log('Unique reading links', sources.size)
   await page.goto(base + '/generator')
   const button = (name) => page.getByRole('button', { name, exact: true })

@@ -5,15 +5,23 @@ import { registry, panelIds } from '../src/core/panels/registry'
 import { panelRows } from '../src/core/panels/engine'
 import { defaults, loadLocal, writeLocal } from '../src/stores/storage'
 
-it('offers all six worksheet layouts', () =>
-  expect(templates).toEqual(['Classic', 'Modern', 'Minimal', 'Visual', 'Learning', 'Exam']))
+it('offers all seven worksheet layouts', () =>
+  expect(templates).toEqual([
+    'Classic',
+    'Modern',
+    'Minimal',
+    'Visual',
+    'Learning',
+    'Exam',
+    'Laboratory Letterhead',
+  ]))
 for (const id of panelIds) {
   it(id + ' repeats inputs across layouts and honors the lock snapshot', () => {
     for (const profile of registry[id].profiles) {
       const a = newPanelReport(id, profile.id, 'random', 'Visual', 'abc-123')
       const b = newPanelReport(id, profile.id, 'random', 'Modern', 'abc-123')
       expect(a.seed).toBe('abc-123')
-      expect(a.generatorVersion).toBe('3.0')
+      expect(a.generatorVersion).toBe('5.0')
       expect(a.values).toEqual(b.values)
       expect(a.id).not.toBe(b.id)
       const field = profile.fields.find((f) => !f.calc)!
@@ -126,7 +134,7 @@ it('allows guided generation with locked input snapshots in every profile', () =
       expect(b.values[only]).toBe(a.values[only])
       expect(
         panelRows(panel, profile.id, b.values).every((r) =>
-          ['Meets', 'Expected', 'In range'].includes(r.flag),
+          ['Meets', 'Expected', 'In range', 'Unrated'].includes(r.flag),
         ),
       ).toBe(true)
     }

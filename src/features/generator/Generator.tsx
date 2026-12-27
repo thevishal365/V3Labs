@@ -186,11 +186,14 @@ export default function Generator() {
             <select id="profile" value={base.profile} onChange={(e) => generate(e.target.value)}>
               {panel.profiles.map((p) => (
                 <option key={p.id} value={p.id}>
+                  {p.basic ? 'Basic · ' : ''}
                   {p.name}
                 </option>
               ))}
             </select>
-            <p className="hint">Changing profile starts a new sample.</p>
+            <p className="hint">
+              {profile.fields.length} parameters · Changing profile starts a new sample.
+            </p>
           </>
         ) : (
           <p className="hint">{profile.name}</p>
@@ -234,7 +237,7 @@ export default function Generator() {
           </button>
           <span>{locks.length} locked</span>
         </div>
-        {fields.map((p) => {
+        {fields.map((p, index) => {
           const id = p.id
           const locked = locks.includes(id)
           function edit(value: string) {
@@ -243,6 +246,16 @@ export default function Generator() {
           }
           return (
             <div key={id}>
+              {p.group !== fields[index - 1]?.group && <h4 className="input-group">{p.group}</h4>}
+              {id === 'neut' && (
+                <p className="hint" aria-live="polite">
+                  Total{' '}
+                  {fields
+                    .filter((f) => f.group === p.group)
+                    .reduce((n, f) => n + (Number(draft[f.id]) || 0), 0)}
+                  % of 100%
+                </p>
+              )}
               <div
                 className={'field-row' + (locked ? ' locked' : '') + (p.options ? ' finding' : '')}
               >

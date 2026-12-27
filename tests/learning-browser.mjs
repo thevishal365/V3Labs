@@ -67,7 +67,7 @@ try {
   await audit('empty')
   await click('Case Studies', 'link')
   await page.locator('.case-tile').first().waitFor()
-  assert.equal(await page.locator('.case-tile').count(), 16)
+  assert.equal(await page.locator('.case-tile').count(), 17)
   await audit('library')
   await select('Category', 'Hematology')
   await select('Difficulty', 'Beginner')
@@ -174,7 +174,7 @@ try {
   await audit('flashcards')
   await by('Show front').waitFor()
   await select('Review set', 'Due now')
-  await page.getByText('1 / 50', { exact: true }).waitFor()
+  await page.getByText('1 / 77', { exact: true }).waitFor()
   await select('Review set', 'Bookmarked')
   await page.getByText('1 / 1', { exact: true }).waitFor()
   await visit('progress')
@@ -224,11 +224,11 @@ try {
   assert.equal(await page.locator('.study-sheet').getByText('76.4', { exact: true }).count(), 1)
   await visit('practice')
   await click('Exam')
-  await by('Questions', 'spinbutton').fill('80')
+  await by('Questions', 'spinbutton').fill('87')
   await click('Start quiz')
   let calculations = 0
-  for (let n = 1; n <= 80; n++) {
-    await page.getByText('Question ' + n + ' of 80', { exact: true }).waitFor()
+  for (let n = 1; n <= 87; n++) {
+    await page.getByText('Question ' + n + ' of 87', { exact: true }).waitFor()
     if ((await page.locator('.quiz-box .study-topic').innerText()) === 'Calculation') {
       calculations++
       await page.locator('.study-sheet').getByText('?', { exact: true }).waitFor()
@@ -239,13 +239,13 @@ try {
       await click('Next question')
     }
     await page.locator('.answer-options input').first().check()
-    await click(n === 80 ? 'Finish quiz' : 'Next question')
+    await click(n === 87 ? 'Finish quiz' : 'Next question')
   }
   await page.getByText('Quiz results').waitFor()
-  assert.equal(calculations, 4)
-  assert.equal(await attempts(), 80)
-  assert.equal(await page.locator('.study-question').count(), 80)
-  assert.equal(await page.locator('.rationale').count(), 80)
+  assert.equal(calculations, 5)
+  assert.equal(await attempts(), 87)
+  assert.equal(await page.locator('.study-question').count(), 87)
+  assert.equal(await page.locator('.rationale').count(), 87)
   await page
     .locator('.study-question summary')
     .filter({ hasText: 'Review worksheet' })

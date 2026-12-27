@@ -213,21 +213,22 @@
 .paper-foot p:last-child {
   font-weight: 550;
 }
-:is(.modern, .visual, .learning, .exam, .analysis-panel, .modal-body)
+:is(.modern, .laboratory-letterhead, .visual, .learning, .exam, .analysis-panel, .modal-body)
   .flag:is(.different, .outside) {
   background: var(--orange);
   color: var(--caution);
 }
-:is(.modern, .visual, .learning, .exam, .analysis-panel, .modal-body)
+:is(.modern, .laboratory-letterhead, .visual, .learning, .exam, .analysis-panel, .modal-body)
   .flag:is(.different, .outside)
   i {
   background: var(--caution);
 }
-:is(.modern, .visual, .learning, .exam, .analysis-panel, .modal-body) .flag:is(.omitted, .unrated) {
+:is(.modern, .laboratory-letterhead, .visual, .learning, .exam, .analysis-panel, .modal-body)
+  .flag:is(.omitted, .unrated) {
   background: var(--tint);
   color: var(--muted);
 }
-:is(.modern, .visual, .learning, .exam, .analysis-panel, .modal-body)
+:is(.modern, .laboratory-letterhead, .visual, .learning, .exam, .analysis-panel, .modal-body)
   .flag:is(.omitted, .unrated)
   i {
   background: currentColor;

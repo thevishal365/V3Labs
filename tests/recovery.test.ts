@@ -76,3 +76,22 @@ it('preserves pending saves and a second tab’s new history on retry', () => {
   useWorkspace.getState().update({ theme: 'dark' })
   expect(read(storageKey).history).toEqual([pending, other, report])
 })
+
+it('preserves an unknown template through theme changes and retrying report saves', () => {
+  const { publish, read, getItem, report } = browser()
+  publish(storageKey, { ...defaults(), template: 'Future layout', history: [report] })
+  useWorkspace.getState().update({ theme: 'dark' })
+  expect(read(storageKey).template).toBe('Future layout')
+  getItem.mockImplementationOnce(fail)
+  const next = newReport('male', 'within', 'Laboratory Letterhead')
+  useWorkspace.getState().update(({ history }) => ({ history: [next, ...history] }))
+  useWorkspace.getState().update({ collapsed: true })
+  expect(read(storageKey)).toMatchObject({
+    template: 'Future layout',
+    theme: 'dark',
+    collapsed: true,
+    history: [next, report],
+  })
+  useWorkspace.getState().update({ template: 'Laboratory Letterhead' })
+  expect(read(storageKey).template).toBe('Laboratory Letterhead')
+})

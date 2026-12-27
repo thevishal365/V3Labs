@@ -1,5 +1,5 @@
 // FNV-1a over UTF-16 code units followed by Mulberry32. Exercise samples only.
-export const generatorVersion = '3.0'
+export const generatorVersion = '5.0'
 export function randomSeed() {
   return crypto.randomUUID().slice(0, 12)
 }

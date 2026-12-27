@@ -49,6 +49,33 @@ const urine = {
 }
 export const studies = [
   study(
+    'CBC-03',
+    'cbc',
+    'female-v2',
+    'Intermediate',
+    'From percentages to counts',
+    'A fictional differential lists five cell groups. A student copies the neutrophil percentage into a column marked K/µL. Work out the concentration using the total white count.',
+    ['Check the five percentages sum to 100', 'Convert a percentage to a concentration'],
+    'anc',
+    {
+      hgb: 13.5,
+      rbc: 4.5,
+      wbc: 8,
+      hct: 40,
+      plt: 250,
+      rdw: 12,
+      mpv: 10,
+      neut: 60,
+      lymph: 28,
+      eos: 3,
+      mono: 8,
+      baso: 1,
+      rdwSd: 41,
+      plcr: 24,
+    },
+  ),
+
+  study(
     'CBC-01',
     'cbc',
     'female',

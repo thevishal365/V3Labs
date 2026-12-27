@@ -13,15 +13,18 @@ const localSchema = z.strictObject({
 export type LocalData = z.infer<typeof localSchema>
 // Phase 1 already stored a panel discriminator. Read each record separately
 // so one unreadable or newer panel never hides the rest of the library.
-const persisted = z
+const envelope = z
   .object({
     history: z.array(z.unknown()),
     series: z.unknown().optional(),
-    theme: localSchema.shape.theme.catch('light'),
-    template: localSchema.shape.template.catch('Modern'),
-    collapsed: localSchema.shape.collapsed.catch(false),
   })
   .passthrough()
+// Only the read view has fallbacks. Preserve unknown preference values on disk.
+const persisted = envelope.extend({
+  theme: localSchema.shape.theme.catch('light'),
+  template: localSchema.shape.template.catch('Modern'),
+  collapsed: localSchema.shape.collapsed.catch(false),
+})
 type StoragePort = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 export function defaults(): LocalData {
   return { series: [], history: [], theme: 'light', template: 'Modern', collapsed: false }
@@ -63,7 +66,7 @@ export type Preferences = z.infer<typeof preferences>
 export function writePreferences(changes: Preferences) {
   try {
     const raw = localStorage.getItem(storageKey)
-    const data = raw === null ? defaults() : persisted.parse(JSON.parse(raw))
+    const data = raw === null ? defaults() : envelope.parse(JSON.parse(raw))
     if (data.series !== undefined && !Array.isArray(data.series)) return false
     localStorage.setItem(storageKey, JSON.stringify({ ...data, ...preferences.parse(changes) }))
     return true
@@ -71,22 +74,38 @@ export function writePreferences(changes: Preferences) {
     return false
   }
 }
-export function writeLocal(store: StoragePort | undefined, data: LocalData) {
+export function writeLocal(
+  store: StoragePort | undefined,
+  data: LocalData,
+  edited: Preferences = {},
+) {
   try {
     const destination = store ?? localStorage
     const raw = destination.getItem(storageKey)
-    const original = raw === null ? null : persisted.parse(JSON.parse(raw))
+    const original = raw === null ? null : envelope.parse(JSON.parse(raw))
     const protectedItems =
       original?.history.filter((item) => !reportSchema.safeParse(item).success) ?? []
     if (original?.series !== undefined && !Array.isArray(original.series)) return false
     const protectedSeries =
       original?.series?.filter((item) => !seriesSchema.safeParse(item).success) ?? []
     const checked = localSchema.parse(data)
+    const preserve: Record<string, unknown> = {}
+    for (const key of ['theme', 'template', 'collapsed'] as const) {
+      if (
+        original &&
+        Object.hasOwn(original, key) &&
+        !Object.hasOwn(edited, key) &&
+        !localSchema.shape[key].safeParse(original[key]).success
+      ) {
+        preserve[key] = original[key]
+      }
+    }
     destination.setItem(
       storageKey,
       JSON.stringify({
         ...original,
         ...checked,
+        ...preserve,
         series: [...checked.series, ...protectedSeries],
         history: [...checked.history, ...protectedItems],
       }),

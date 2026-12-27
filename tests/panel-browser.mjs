@@ -23,14 +23,14 @@ try {
   const button = (name) => page.getByRole('button', { name, exact: true })
   const click = (name) => button(name).click()
   const types = [
-    ['lft', 'Liver Function Test', 10],
-    ['kft', 'Kidney Function Test', 3],
-    ['lipid', 'Lipid Profile', 5],
-    ['thyroid', 'Thyroid Profile', 3],
+    ['lft', 'Liver Function Test', 12],
+    ['kft', 'Kidney Function Test', 8],
+    ['lipid', 'Lipid Profile', 7],
+    ['thyroid', 'Thyroid Profile', 5],
     ['glucose', 'Blood Glucose', 3],
     ['hba1c', 'HbA1c', 1],
-    ['urine', 'Urine Routine & Microscopy', 16],
-    ['cbc', 'Complete Blood Count', 10],
+    ['urine', 'Urine Routine & Microscopy', 19],
+    ['cbc', 'Complete Blood Count', 23],
   ]
   async function check(label, axe = true) {
     await page.evaluate(() => document.fonts.ready)
@@ -89,10 +89,11 @@ try {
       'Learning',
       'Exam',
       'Answers',
+      'Laboratory Letterhead',
       'Modern',
     ]) {
       await click(template === 'Answers' ? 'Show answers' : template)
-      if (id === 'urine' || id === 'lft') await check(id + template)
+      if (id === 'urine' || id === 'lft' || id === 'cbc') await check(id + template)
       assert.equal(await papers.locator('.result-line').count(), count)
       const wait = page.waitForEvent('download', { timeout: 30000 })
       await click(template === 'Answers' ? 'Export key PDF' : 'Export PDF')
@@ -125,6 +126,15 @@ try {
           const sheet = papers.nth(i)
           const parts = [
             title,
+            ...(template === 'Laboratory Letterhead'
+              ? [
+                  'Generate. Analyze. Learn.',
+                  'v3labs.netlify.app',
+                  'Page ' + (i + 1) + ' / ' + pages.length,
+                  await sheet.locator('.lab-context').innerText(),
+                  ...(await sheet.locator('.lab-group').allInnerTexts()),
+                ]
+              : []),
             'SYNTHETIC SAMPLE — EDUCATIONAL USE ONLY',
             'Invalid for clinical, diagnostic, employment, insurance, or other official purposes.',
             ...(await sheet.locator('.meta span').allInnerTexts()),
@@ -183,6 +193,9 @@ try {
     await check(id + '-mobile', false)
     await page.getByRole('tab', { name: 'Preview' }).click()
     await check(id + '-preview', true)
+    await click('Laboratory Letterhead')
+    await check(id + '-mobile-letterhead', true)
+    await click('Modern')
     await page.getByRole('tab', { name: 'Configure' }).click()
   }
   await page.getByRole('button', { name: /^Choose report type/ }).click()
@@ -190,7 +203,7 @@ try {
   await page.keyboard.press('Escape')
   assert.deepEqual(errors, [])
   console.log(
-    'All eight reports passed desktop and phone workflows, history, and 56 PDF downloads.',
+    'All eight reports passed desktop and phone workflows, history, and 64 PDF downloads.',
   )
 } finally {
   await browser.close()

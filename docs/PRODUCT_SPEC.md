@@ -1,4 +1,4 @@
-# V3Labs · 1.0.0
+# V3Labs · 1.1.0 local candidate
 
 Generate. Analyze. Learn.
 
@@ -12,26 +12,26 @@ Use the blue-and-teal V3 monogram, adjacent bottom-aligned Labs wordmark and exi
 
 | Category | Worksheet | Parameters | Scope |
 | --- | --- | ---: | --- |
-| Hematology | Complete Blood Count | 10 | Seven inputs and three red cell indices |
-| Clinical biochemistry | Liver Function Test | 10 | Bilirubin fractions, enzymes, proteins and A/G ratio |
-| Clinical biochemistry | Kidney Function Test | 3 | Creatinine, BUN and uric acid |
-| Clinical biochemistry | Lipid Profile | 5 | Three fasting inputs, non-HDL cholesterol and conditional LDL estimate |
+| Hematology | Complete Blood Count | 23 | Basic CBC plus a five-part differential, absolute counts, RDW-SD, PCT and P-LCR |
+| Clinical biochemistry | Liver Function Test | 12 | Bilirubin fractions, enzymes including GGT, proteins, A/G and AST/ALT |
+| Clinical biochemistry | Kidney Function Test | 8 | Creatinine, BUN, uric acid, blood urea, eGFR at fictional age 40, Na, K and Cl |
+| Clinical biochemistry | Lipid Profile | 7 | Three fasting inputs, non-HDL, conditional LDL and two HDL ratios |
 | Clinical biochemistry | Blood Glucose | 3 | Separate fasting, random and two-hour post-meal samples |
-| Endocrinology | Thyroid Profile | 3 | TSH, free T4 and free T3 |
+| Endocrinology | Thyroid Profile | 5 | TSH, free and total T4 and T3 |
 | Endocrinology | HbA1c | 1 | Whole blood HbA1c as a percentage |
-| Clinical pathology | Urine Routine & Microscopy | 16 | Physical observations, dipstick findings and microscopy |
+| Clinical pathology | Urine Routine & Microscopy | 19 | Physical observations, dipstick findings and microscopy including hyaline casts, crystals and yeast |
 
-The [scientific source guide](SCIENTIFIC_SOURCES.md) lists the profiles, units, formulas, supported findings and limits for each worksheet. All comparisons are illustrative. Independent clinical review is pending.
+The eight current profiles or profile families cover 78 parameters. Keep the original profiles as Basic choices. Never add measurements to earlier reports or series. The [scientific source guide](SCIENTIFIC_SOURCES.md) lists the profiles, units, formulas, supported findings and limits for each worksheet. All comparisons are illustrative. Independent clinical and educational review is pending.
 
 ## User workflows and acceptance criteria
 
 - The homepage retains a live CBC example. Search by report, parameter or abbreviation, or choose a category on the homepage, Dashboard or inside Report Generator. Selecting a report or profile starts a new synthetic case.
 - The collapsible workspace includes Dashboard, Report Generator, Report Templates, Report History, Report Comparison, Trend Simulator, the six learning pages, Scientific Sources, Settings and About. Support light and dark themes, keyboard navigation, narrow screens and visible focus.
 - Generate random exercises or require all applicable comparisons to pass. **Within range** checks inclusive intervals. **Meet cutoffs** checks the fasting lipid decision limits. **Expected** checks both numeric and descriptive urine findings.
-- Edit numeric inputs in fixed units or choose findings from the listed options. Recalculate dependent rows and update flags immediately. Use text labels for flags. Qualitative findings use Expected or Different. An unavailable LDL estimate displays a dash and Omitted.
+- Edit numeric inputs in fixed units or choose findings from the listed options. Recalculate dependent rows and update flags immediately. Use text labels for flags. Qualitative findings use Expected or Different. Unavailable LDL and its dependent ratio display a dash and Omitted. Unrated identifies a result without an assigned comparison. Enforce an exact 100% differential. Keep RDW-SD and P-LCR independent.
 - Select a result for its explanation and source. Reset restores the unlocked inputs of the generated or opened case. Invalid drafts show errors and block saving and export. The app makes no diagnosis.
 - Save a valid worksheet to local history. Open, edit, update or delete it by synthetic ID. Keep Phase 1 CBC cases accessible and isolate unreadable records. Settings can clear this site's V3Labs data. Downloaded files remain on the device.
-- Preview and export Classic, Modern, Minimal, Visual, Learning and Exam using the same data and page boundaries. Repeat the profile, column labels, **SYNTHETIC SAMPLE — EDUCATIONAL USE ONLY** and the full invalidity notice on every page. Use fictional identifiers only. Exclude official branding, signatures, seals, registration numbers and verification credentials.
+- Preview and export Classic, Modern, Minimal, Visual, Learning, Exam and Laboratory Letterhead using the same data and page boundaries. Repeat the profile, column labels, **SYNTHETIC SAMPLE — EDUCATIONAL USE ONLY** and the full invalidity notice on every page. Letterhead adds a grouped five-column table, monogram, tagline, department, specimen, watermark and website folio. Use fictional identifiers only. Exclude official branding, signatures, seals, registration numbers and verification credentials.
 - Keep calculations, history, fonts and PDF export local. Open educational links only on request. The app must remain compatible with static Netlify hosting at ₹0 operating cost. Version 1.0.0 is live at [v3labs.netlify.app](https://v3labs.netlify.app/). Only the homepage, Scientific Sources and About are intended for indexing.
 
 ## Advanced workflows
@@ -48,11 +48,11 @@ The [scientific source guide](SCIENTIFIC_SOURCES.md) lists the profiles, units, 
 
 ## Educational workflows
 
-- Case Studies includes 16 sourced fictional scenarios across all eight panels. Support search, category and difficulty filters, bookmarks, related resources, learning objectives and two answer reveals per case.
+- Case Studies includes 17 sourced fictional scenarios across all eight panels. Support search, category and difficulty filters, bookmarks, related resources, learning objectives and two answer reveals per case.
 - Mystery Reports accepts panel choice, difficulty and optional replay seed. Hide classifications until submission, then explain scores against the generated profile. Advanced also conceals comparison values.
-- Practice Mode offers 80 questions across seven formats. Filter by difficulty and panel, select the number of questions and optionally set a timer. Provide learning and exam feedback, exact scoring, review and retry of missed questions.
-- Find the Error uses 20 visibly altered teaching copies with a single deliberate discrepancy. Never save, export or reuse those changes in a normal worksheet.
-- Flashcards provides 51 parameter cards with profile comparisons, sources, keyboard controls, shuffle, bookmarks and locally scheduled reviews.
+- Practice Mode offers 87 questions across seven formats. Filter by difficulty and panel, select the number of questions and optionally set a timer. Provide learning and exam feedback, exact scoring, review and retry of missed questions.
+- Find the Error uses 21 visibly altered teaching copies with a single deliberate discrepancy. Never save, export or reuse those changes in a normal worksheet.
+- Flashcards provides 78 parameter cards with profile comparisons, sources, keyboard controls, shuffle, bookmarks and locally scheduled reviews.
 - Learning Progress uses local attempts and review activity only. Include clear empty states and a separate confirmed reset for progress and bookmarks. Preserve reports, series and preferences.
 
 See the [learning guide](LEARNING.md) for scoring, review limits and content authoring.

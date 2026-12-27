@@ -5,7 +5,15 @@ import { panelIds, registry, type PanelId } from './panels/registry'
 import { generatorVersion, randomSeed, seeded } from './seed'
 import { checkValues, generatePanel, validLocks, type Values } from './panels/engine'
 
-export const templates = ['Classic', 'Modern', 'Minimal', 'Visual', 'Learning', 'Exam'] as const
+export const templates = [
+  'Classic',
+  'Modern',
+  'Minimal',
+  'Visual',
+  'Learning',
+  'Exam',
+  'Laboratory Letterhead',
+] as const
 export type Template = (typeof templates)[number]
 export const reportSchema = z
   .strictObject({
@@ -22,7 +30,7 @@ export const reportSchema = z
       .optional(),
     generatorVersion: z.string().min(1).max(32).optional(),
     mode: z.enum(['within', 'random']).optional(),
-    locks: z.array(z.string()).max(51).optional(),
+    locks: z.array(z.string()).optional(),
     generatedWith: z.record(z.string(), z.union([z.number(), z.string()])).optional(),
     values: z.record(z.string(), z.union([z.number(), z.string()])),
   })

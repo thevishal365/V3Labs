@@ -17,7 +17,7 @@ export function TemplatePicker({
     <div className="template-picker" role="group" aria-label="Report template">
       {templates.map((t) => (
         <button key={t} aria-pressed={value === t} onClick={() => change(t)}>
-          <span aria-hidden className={'mini mini-' + t}>
+          <span aria-hidden className={'mini mini-' + t.replace(' ', '-')}>
             <i />
             <i />
             <i />

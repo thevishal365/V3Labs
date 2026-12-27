@@ -147,20 +147,27 @@ export function Cards() {
                       {card.field.abbr} = {card.field.calc.formula}
                     </p>
                   )}
-                  {registry[card.panel].profiles.map((p) => {
-                    const f = p.fields.find((f) => f.id === card.field.id)!
-                    return (
-                      <p className="hint" key={p.id}>
-                        {p.name} ·{' '}
-                        {f.ref.kind === 'expected'
-                          ? 'Expected'
-                          : f.ref.kind === 'limit'
-                            ? 'Cutoff'
-                            : 'Interval'}{' '}
-                        {formatRef(f)} {f.unit}
-                      </p>
-                    )
-                  })}
+                  {registry[card.panel].profiles
+                    .filter((p) => !p.basic)
+                    .map((p) => {
+                      const f = p.fields.find((f) => f.id === card.field.id)!
+                      return (
+                        <p className="hint" key={p.id}>
+                          {p.name} ·{' '}
+                          {f.ref.kind === 'none'
+                            ? 'No comparator'
+                            : f.ref.kind === 'expected'
+                              ? 'Expected'
+                              : f.ref.kind === 'limit'
+                                ? 'Cutoff'
+                                : 'Interval'}{' '}
+                          {formatRef(f)} {f.unit}
+                          {f.calc && f.calc.formula !== card.field.calc?.formula && (
+                            <span> · {f.calc.formula}</span>
+                          )}
+                        </p>
+                      )
+                    })}
                   <p className="hint">{registry[card.panel].note}</p>
                   <Sources
                     list={Array.from(

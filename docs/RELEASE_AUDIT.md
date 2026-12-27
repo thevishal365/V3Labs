@@ -1,3 +1,13 @@
+# V3Labs 1.1.0 local release audit
+
+27 December 2026 · [Phase 5 verification and evidence](PHASE_5_QA.md)
+
+The 1.1.0 candidate extends the eight panels to 78 parameters and adds Laboratory Letterhead. All 186 unit and rendering tests, the production build, lint, type checking, formatting, npm audit and seven browser suites passed locally. The PDF check covered 64 downloads and 137 A4 pages. Expanded profiles retain the original records without a storage migration. Separate compatibility checks replayed 880 historical cases and validated 11 saved series. The 1.0.0 audit below is the historical baseline.
+
+The review found and corrected variable-height PDF pages, overlapping letterhead footer text and unintended preference fallback writes. The detailed [QA record](PHASE_5_QA.md) lists performance, browser scope, warnings, open limits and files changed. Independent clinical and educational review remains pending. No publication, commit, push or deployment was performed for 1.1.0.
+
+---
+
 # V3Labs 1.0.0 release audit
 
 22 December 2026 · Windows · Node 22.24.0 · npm 10.9.9 · Vite 8.4.5

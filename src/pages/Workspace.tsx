@@ -16,7 +16,13 @@ import {
 } from 'lucide-react'
 import { useWorkspace } from '../stores/workspace'
 import { newPanelReport, templates, type Report } from '../core/report'
-import { registry, getProfile, type PanelId } from '../core/panels/registry'
+import {
+  registry,
+  panelIds,
+  parameterCount,
+  getProfile,
+  type PanelId,
+} from '../core/panels/registry'
 import { formatRef } from '../core/panels/model'
 import { PanelDirectory } from '../components/PanelDirectory'
 import { PanelSelect } from '../components/PanelSelect'
@@ -118,7 +124,17 @@ export function Dashboard() {
   const count = getProfile(base.panel, base.profile).fields.length
   return (
     <>
-      <Heading title="Dashboard" subtitle="Your workspace for synthetic lab reports." />
+      <Heading
+        title="Dashboard"
+        subtitle={
+          panelIds.length +
+          ' panels · ' +
+          parameterCount +
+          ' parameters · ' +
+          templates.length +
+          ' report layouts'
+        }
+      />
       <section className="panel dashboard-start">
         <div className="empty-icon">
           <FlaskConical />
@@ -192,7 +208,11 @@ export function Templates() {
     <>
       <Heading
         title="Report Templates"
-        subtitle="Preview the same sample in six styles. Choose a layout for the current worksheet and future reports."
+        subtitle={
+          'Preview the same sample in ' +
+          templates.length +
+          ' styles. Choose a layout for the current worksheet and future reports.'
+        }
       />
       <PanelSelect
         value={sample.panel}
@@ -327,7 +347,8 @@ export function SettingsPage() {
 export function Sources() {
   const [id, select] = useState<PanelId>(useWorkspace((s) => s.base.panel))
   const panel = registry[id]
-  const fields = panel.profiles[0].fields
+  const profiles = panel.profiles.filter((p) => !p.basic)
+  const fields = profiles[0].fields
   const computed = fields.filter((f) => f.calc)
   return (
     <>
@@ -339,18 +360,28 @@ export function Sources() {
       <article className="panel prose source-panel">
         <h2>{panel.title}</h2>
         <p>
-          {panel.note} {qualification}
+          {panel.specimen} · {panel.note} {qualification}
         </p>
         <p>{panel.review}.</p>
+        {(id === 'glucose' || id === 'hba1c') && (
+          <p>
+            NIDDK decision points for nonpregnant adults (
+            {id === 'glucose'
+              ? 'fasting plasma glucose at 100 and 126 mg/dL'
+              : 'HbA1c at 5.7% and 6.5%'}
+            ) are shown for context only. Flags use the listed laboratory intervals. Clinical
+            assessment and confirmation are outside this worksheet.
+          </p>
+        )}
         <table className="results" aria-label="Panel comparisons">
           <thead>
             <tr>
               <th>Test</th>
               <th>Unit</th>
-              {panel.profiles.map((p) => (
+              {profiles.map((p) => (
                 <th key={p.id}>
-                  {panel.profiles.length > 1
-                    ? p.id === 'male'
+                  {profiles.length > 1
+                    ? p.id.startsWith('male')
                       ? 'Male'
                       : 'Female'
                     : id === 'lipid'
@@ -367,7 +398,7 @@ export function Sources() {
                   {f.abbr}
                 </th>
                 <td>{f.unit || '—'}</td>
-                {panel.profiles.map((p) => (
+                {profiles.map((p) => (
                   <td key={p.id}>{formatRef(p.fields[i])}</td>
                 ))}
               </tr>
@@ -375,26 +406,43 @@ export function Sources() {
           </tbody>
         </table>
         <p>
-          {panel.profiles.map((p) => p.name).join(' / ')}.{' '}
+          {profiles.map((p) => p.name).join(' / ')}.{' '}
           {id === 'lipid'
             ? 'These cutoffs use strict inequalities. A result exactly at a cutoff falls outside the comparison.'
             : 'Interval endpoints are included.'}
           {fields.some((f) => f.ref.kind === 'expected') &&
             ' Descriptive findings must match the listed description.'}
         </p>
+        {fields.some((f) => f.ref.kind === 'none') && (
+          <p>
+            Unrated means no comparison was assigned. Omitted means the calculation is unavailable.
+          </p>
+        )}
         {computed.length > 0 && (
           <>
             <h2>Calculated results</h2>
             <div className="flex flex-wrap gap-2">
-              {computed.map((f) => (
-                <div key={f.id} className="formula">
-                  {f.abbr} = {f.calc?.formula}
-                </div>
-              ))}
+              {computed.map((f) =>
+                profiles.map((p) => {
+                  const formula = p.fields.find((row) => row.id === f.id)?.calc?.formula
+                  const varies = profiles.some(
+                    (other) =>
+                      other.fields.find((row) => row.id === f.id)?.calc?.formula !== formula,
+                  )
+                  if (!varies && p !== profiles[0]) return null
+                  return (
+                    <div key={f.id + p.id} className="formula">
+                      {varies ? p.name + ' · ' : ''}
+                      {f.abbr} = {formula}
+                    </div>
+                  )
+                }),
+              )}
             </div>
             <p className="mt-4">
               Calculations use the displayed input units. The worksheet rounds each result to its
               display precision before comparison.
+              {id === 'lipid' && ' LDL/HDL uses the unrounded LDL estimate.'}
             </p>
           </>
         )}
@@ -425,7 +473,8 @@ export function About() {
         <h2>Synthetic Medical Report Generator</h2>
         <p>
           V3Labs helps medical laboratory students and educators work with fictional reports across
-          eight lab panels. Practice interpreting results or prepare a classroom exercise.
+          {panelIds.length} lab panels. Explore {parameterCount} parameters and prepare classroom
+          exercises in {templates.length} printable layouts.
         </p>
         <h2>For education only</h2>
         <p>

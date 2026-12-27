@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { useLearning } from './learning'
-import { newReport, type Report } from '../core/report'
+import { newPanelReport, type Report } from '../core/report'
 import { toDraft, type Draft } from '../core/panels/engine'
 import {
   defaults,
@@ -26,8 +26,13 @@ function snapshot({ base, draft, locks, mode, seedInput, revision }: Snapshot) {
   return { base, draft, locks, mode, seedInput, revision }
 }
 type Change = (data: LocalData) => Partial<LocalData>
-function replay(data: LocalData, pending: Change[]) {
-  return pending.reduce((before, apply) => ({ ...before, ...apply(before) }), data)
+function replay(data: LocalData, pending: Change[], edited: Preferences = {}) {
+  return pending.reduce((before, apply) => {
+    const patch = apply(before)
+    for (const key of ['theme', 'template', 'collapsed'] as const)
+      if (Object.hasOwn(patch, key)) Object.assign(edited, { [key]: patch[key] })
+    return { ...before, ...patch }
+  }, data)
 }
 interface Workspace extends LocalData, Snapshot {
   past: Snapshot[]
@@ -55,7 +60,7 @@ function current(base: Report) {
 function initialState(data: LocalData) {
   return {
     ...data,
-    ...current(newReport('male', 'random', data.template)),
+    ...current(newPanelReport('cbc', undefined, 'random', data.template)),
     past: [],
     future: [],
     pending: [],
@@ -96,8 +101,9 @@ export const useWorkspace = create<Workspace>((set, get) => ({
     const apply = typeof changes === 'function' ? changes : () => changes
     const pending = [...state.pending, apply]
     const fresh = readLocal()
-    const local = fresh ? replay(fresh, pending) : null
-    const ok = !!local && writeLocal(undefined, local)
+    const edited: Preferences = {}
+    const local = fresh ? replay(fresh, pending, edited) : null
+    const ok = !!local && writeLocal(undefined, local, edited)
     set({ ...(local ?? apply(state)), pending: ok ? [] : pending, storageError: !ok })
     return ok
   },

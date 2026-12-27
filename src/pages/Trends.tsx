@@ -43,6 +43,7 @@ function Trace({ rows, spacing }: { rows: PanelRow[]; spacing: number }) {
   const domain = [...data.flatMap((d) => (d.value === null ? [] : [d.value])), ...bounds]
   const low = Math.min(...domain),
     high = Math.max(...domain)
+  if (!domain.length) domain.push(0, 1)
   const pad = Math.max((high - low) * 0.12, 10 ** -r.precision)
   return (
     <section className="series-chart">
@@ -54,7 +55,9 @@ function Trace({ rows, spacing }: { rows: PanelRow[]; spacing: number }) {
           ? 'Decision limit'
           : ref.kind === 'interval'
             ? 'Shaded interval'
-            : 'Expected finding'}{' '}
+            : ref.kind === 'none'
+              ? 'No comparator'
+              : 'Expected finding'}{' '}
         · {r.range} {r.unit}
       </p>
       {r.options ? (
@@ -256,10 +259,22 @@ export default function Trends() {
                 Reference profile
                 <select
                   value={config.profile}
-                  onChange={(e) => set({ ...config, profile: e.target.value })}
+                  onChange={(e) => {
+                    const profile = e.target.value
+                    const choices = getProfile(config.panel, profile).fields.filter(
+                      (f) => !f.options,
+                    )
+                    set({
+                      ...config,
+                      profile,
+                      parameter:
+                        choices.find((f) => f.id === config.parameter)?.id ?? choices[0].id,
+                    })
+                  }}
                 >
                   {panel.profiles.map((p) => (
                     <option key={p.id} value={p.id}>
+                      {p.basic ? 'Basic · ' : ''}
                       {p.name}
                     </option>
                   ))}

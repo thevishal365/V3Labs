@@ -1,4 +1,4 @@
-# Third-party software in V3Labs 1.0.0
+# Third-party software in V3Labs 1.1.0
 
 No license has been chosen for V3Labs itself. Third-party license terms apply to their respective components.
 

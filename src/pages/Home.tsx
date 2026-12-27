@@ -20,7 +20,8 @@ import { Link } from 'react-router'
 import { Brand, ThemeButton } from '../components/common'
 import { Modal } from '../components/Modal'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs'
-import { createReport, newReport } from '../core/report'
+import { panelIds, parameterCount } from '../core/panels/registry'
+import { createReport, newReport, templates } from '../core/report'
 import { type PanelRow, panelRows } from '../core/panels/engine'
 import { PanelDirectory } from '../components/PanelDirectory'
 import { Details, EducationMark, Flag, Worksheet } from '../features/templates/Worksheet'
@@ -32,7 +33,7 @@ const sampleValues = { hgb: 14.2, rbc: 4.85, wbc: 11.8, plt: 245, hct: 39.2, rdw
 const features = [
   { icon: FlaskConical, name: 'Synthetic samples', text: 'No patient data needed' },
   { icon: ChartNoAxesCombined, name: 'Live analysis', text: 'Instant high and low flags' },
-  { icon: FileDown, name: 'PDF export', text: 'Six worksheet styles' },
+  { icon: FileDown, name: 'PDF export', text: templates.length + ' worksheet styles' },
   { icon: LockKeyhole, name: 'Private by design', text: 'Data stays in your browser' },
 ]
 const uses = [
@@ -181,7 +182,7 @@ export function Home() {
               </h1>
               <p>
                 Medical laboratory students and educators can create fictional reports and practice
-                interpreting results across eight interactive panels.
+                interpreting results across {panelIds.length} interactive panels.
               </p>
               <div className="hero-actions flex flex-wrap">
                 <Link to="/generator" className="btn primary">
@@ -216,7 +217,10 @@ export function Home() {
             Report library
           </div>
           <h2>Choose a lab panel</h2>
-          <p>Start a new fictional case from any of the eight panels.</p>
+          <p>
+            Explore {parameterCount} parameters across {panelIds.length} panels. Choose one to start
+            a fictional case.
+          </p>
           <PanelDirectory />
         </section>
         <section id="how-it-works" className="wrap explainer">
@@ -250,7 +254,9 @@ export function Home() {
                 [
                   FileDown,
                   'Keep a copy',
-                  'Save the report in this browser or download one of six PDF layouts.',
+                  'Save the report in this browser or download one of ' +
+                    templates.length +
+                    ' PDF layouts.',
                 ],
               ] as const
             ).map(([Icon, title, text]) => (

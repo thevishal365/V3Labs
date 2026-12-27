@@ -39,3 +39,15 @@ V3Labs creates fictional worksheets for medical laboratory students and educator
 **Error exercise** — A teaching copy of a worksheet with one deliberately changed display item.
 
 **Review due** — A flashcard that is new or whose next scheduled review time has arrived.
+
+**Basic profile** — The original field set of a panel, selectable for new practice and preserved for earlier reports and series.
+
+**Differential** — The five white cell shares in the expanded CBC exercise. Together they must equal 100%.
+
+**Absolute count** — WBC multiplied by the relevant differential fraction, expressed here in thousands per microliter.
+
+**Unrated** — A result with no assigned comparator. It does not add a guided generation target.
+
+**Omitted** — A calculation with unmet applicability conditions or an unavailable dependency.
+
+**Laboratory Letterhead** — An educational A4 worksheet with departmental and specimen labels, grouped results, a watermark and numbered pages.

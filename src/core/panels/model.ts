@@ -12,6 +12,7 @@ export type Calculation = {
   run: (...values: number[]) => number | null
 }
 export type Field = {
+  group?: string
   id: string
   abbr: string
   name: string
@@ -27,7 +28,13 @@ export type Field = {
   max?: number
   simulation?: Interval
 }
-export type ReferenceProfile = { id: string; name: string; fields: Field[] }
+export type ReferenceProfile = {
+  id: string
+  name: string
+  fields: Field[]
+  basic?: boolean
+  note?: string
+}
 export const categories = [
   'Hematology',
   'Clinical biochemistry',
@@ -36,6 +43,7 @@ export const categories = [
 ] as const
 export type Panel = {
   title: string
+  specimen?: string
   short: string
   category: (typeof categories)[number]
   profiles: ReferenceProfile[]
@@ -45,7 +53,7 @@ export type Panel = {
   modeLabel?: string
   validate?: (input: Values) => Record<string, string>
 }
-export const review = 'Source checked · independent clinical review pending'
+export const review = 'Source checked · independent clinical and educational review pending'
 export function source(title: string, topic: string, url: string): Source {
   return { title, topic, url }
 }

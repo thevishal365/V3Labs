@@ -34,4 +34,18 @@ HPF means high-power field of the microscope. The UCF cell counts give inclusive
 - **Dipstick and microscopy.** The [dipstick and microscopy sections of the same review](https://www.aafp.org/afp/2022/0700/office-based-urinalysis) distinguish the blood pad reaction from a red cell count. Free hemoglobin or myoglobin can also trigger the pad. The leukocyte esterase test detects enzyme activity associated with white cells. Some bacteria convert nitrate to nitrite. The worksheet keeps these reactions separate from microscopic observations.
 - **Specimen limitations.** [Utah WebPath, microscopic examination and specimen collection](https://webpath.med.utah.edu/TUTORIAL/URINE/URINE.html) describes how squamous cells and bacteria can enter during collection. Storage can change clarity and pH and affect cells and bacterial growth. A microscopy finding alone cannot establish infection or identify a bacterial species.
 
-The worksheet omits casts, crystals and culture. It does not simulate specimen handling, instrument response, clinical correlations or diagnostic decisions. A flag expresses only a comparison with the teaching profile.
+The basic worksheet omits casts, crystals and culture. It does not simulate specimen handling, instrument response, clinical correlations or diagnostic decisions. A flag expresses only a comparison with the teaching profile.
+
+## Expanded urine sediment observations
+
+27 December 2026 · Source checked. Independent clinical and educational review is pending.
+
+The physical and chemical observations remain as above. [OHSU urine microscopy](https://www.ohsu.edu/lab-services/urine-microscopic) supplies the three additional sediment comparisons. The catalog gives one set of values without age or sex subdivisions. These independent findings apply here to the fictional adult urine sample. No calculation depends on these rows.
+
+| Finding and worksheet label | Unit and precision | Comparison | Exercise limits |
+| --- | --- | --- | --- |
+| Hyaline casts | /LPF, whole nonnegative count | 0–2 inclusive | LPF means low-power field. Do not equate with cells per HPF. |
+| Crystals on microscopy (Crystals) | Descriptive | None | Present records observation only. No amount, type or stone inference. |
+| Yeast on microscopy (Yeast) | Descriptive | None | Present alone supplies neither a culture identification nor a diagnosis. |
+
+[Utah WebPath](https://webpath.med.utah.edu/TUTORIAL/URINE/URINE.html) describes examination at different magnifications and the impact of specimen handling. The simplified cast count does not simulate averaging across fields. Cooling and storage can change observed crystals. No storage or contamination corrections are applied. Culture and detailed morphology remain outside scope.

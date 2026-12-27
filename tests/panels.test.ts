@@ -97,7 +97,7 @@ it('applies fasting decision limits and suppresses invalid Friedewald estimates'
   expect(valid({ tc: 90, hdl: 60, tg: 300 })).not.toEqual({})
 })
 it('distinguishes free thyroid hormones from totals', () => {
-  const results = example('thyroid').view()
+  const results = example('thyroid', 'adult').view()
   expect(results.map((r) => r.id)).toEqual(['tsh', 'ft4', 'ft3'])
   for (const r of results.slice(1)) expect(r.name).toMatch(/free/i)
 })
@@ -211,7 +211,23 @@ it('prints source-specific intervals, sample contexts and units', () => {
       const actual = example(panel, profile.id)
         .view()
         .map((r) => (r.range + ' ' + r.unit).trim())
-      expect(actual).toEqual(expected[panel + '.' + profile.id])
+      const key = panel + '.' + profile.id.replace('-v2', '')
+      const extra: Record<string, string[]> = {
+        'lft.male': ['8–61 U/L', '—'],
+        'lft.female': ['5–36 U/L', '—'],
+        'kft.male': [
+          '— mg/dL',
+          '— mL/min/1.73 m²',
+          '135–145 mmol/L',
+          '3.6–5.2 mmol/L',
+          '98–107 mmol/L',
+        ],
+        'thyroid.adult': ['80–200 ng/dL', '4.5–11.7 µg/dL'],
+        'lipid.fasting': ['—', '—'],
+        'urine.adult': ['0–2 /LPF', 'None', 'None'],
+      }
+      extra['kft.female'] = extra['kft.male']
+      expect(actual).toEqual([...expected[key], ...(profile.id.endsWith('-v2') ? extra[key] : [])])
     }
 })
 it('uses the same 110 mg/dL differently across specimen contexts', () => {

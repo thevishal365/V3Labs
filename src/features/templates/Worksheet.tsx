@@ -5,7 +5,7 @@ import type { Report } from '../../core/report'
 import { explainResult, type PanelRow } from '../../core/panels/engine'
 import { Modal } from '../../components/Modal'
 import { Logo } from '../../components/common'
-import { invalid, warning, qualification, question, worksheet } from './content'
+import { invalid, warning, qualification, question, worksheet, parameterLabel } from './content'
 
 export function EducationMark() {
   return (
@@ -50,28 +50,48 @@ export function Details({ row, close }: { row: PanelRow; close: () => void }) {
   )
 }
 export function Worksheet({ report, answers = false }: { report: Report; answers?: boolean }) {
-  const { pages, profile, title, heading, study, questions, section, date, calculationNote, note } =
-    worksheet(report, answers)
+  const {
+    letterhead,
+    website,
+    department,
+    specimen,
+    tagline,
+    pages,
+    profile,
+    title,
+    heading,
+    study,
+    questions,
+    section,
+    date,
+    calculationNote,
+    note,
+  } = worksheet(report, answers)
   const [selected, setSelected] = useState<PanelRow | null>(null)
   return (
     <div className="papers">
       {pages.map((rows, index) => (
         <article
           key={index}
-          className={'paper ' + report.template.toLowerCase()}
+          className={'paper ' + report.template.toLowerCase().replace(' ', '-')}
           aria-label={title + ' worksheet page ' + (index + 1)}
         >
           <EducationMark />
           <div className="paper-head">
             <div className="paper-label">
               <Logo />
-              <span className="paper-section">{section}</span>
-              {pages.length > 1 && (
+              <span className="paper-section">{letterhead ? tagline : section}</span>
+              {!letterhead && pages.length > 1 && (
                 <small className="ml-auto">
                   {index + 1} / {pages.length}
                 </small>
               )}
             </div>
+            {letterhead && (
+              <div className="lab-context">
+                {department} · {specimen}
+              </div>
+            )}
             <h2>{title}</h2>
             <div className="meta flex gap-x-3 gap-y-1 flex-wrap">
               <span>{report.id}</span>
@@ -84,13 +104,19 @@ export function Worksheet({ report, answers = false }: { report: Report; answers
               <tr>
                 <th>Parameter</th>
                 <th>Result</th>
+                {letterhead && <th>Unit</th>}
                 <th>{heading}</th>
                 {!questions && <th>Status</th>}
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
+              {rows.map((row, i) => (
                 <Fragment key={row.id}>
+                  {letterhead && row.group !== rows[i - 1]?.group && (
+                    <tr className="lab-group">
+                      <th colSpan={5}>{row.group}</th>
+                    </tr>
+                  )}
                   <tr className="result-line">
                     <th scope="row">
                       {questions ? (
@@ -100,12 +126,15 @@ export function Worksheet({ report, answers = false }: { report: Report; answers
                         </span>
                       ) : (
                         <button
-                          aria-label={row.abbr + (row.calc ? '*' : '') + ' — Explain ' + row.name}
+                          aria-label={
+                            letterhead
+                              ? parameterLabel(row) + ' — Explain'
+                              : row.abbr + (row.calc ? '*' : '') + ' — Explain ' + row.name
+                          }
                           onClick={() => setSelected(row)}
                         >
                           <span title={row.name}>
-                            {row.abbr}
-                            {row.calc ? '*' : ''}
+                            {letterhead ? parameterLabel(row) : row.abbr + (row.calc ? '*' : '')}
                           </span>
                           <CircleHelp size={13} />
                         </button>
@@ -113,13 +142,14 @@ export function Worksheet({ report, answers = false }: { report: Report; answers
                     </th>
                     <td>
                       <strong>{row.result}</strong>
-                      {row.unit && row.result !== '—' && (
+                      {!letterhead && row.unit && row.result !== '—' && (
                         <>
                           {' '}
                           <span className="unit">{row.unit}</span>
                         </>
                       )}
                     </td>
+                    {letterhead && <td>{row.unit || '—'}</td>}
                     <td>
                       {row.range}
                       {report.template === 'Visual' && <RangeIndicator row={row} />}
@@ -164,6 +194,14 @@ export function Worksheet({ report, answers = false }: { report: Report; answers
             <p>{note}</p>
             <p>{qualification}</p>
             <p>{invalid}</p>
+            {letterhead && (
+              <div className="lab-folio">
+                <span>{website}</span>
+                <span>
+                  Page {index + 1} / {pages.length}
+                </span>
+              </div>
+            )}
           </footer>
         </article>
       ))}
